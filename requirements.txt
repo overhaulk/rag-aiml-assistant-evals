@@ -1,0 +1,8 @@
+sentence-transformers
+faiss-cpu
+pypdf
+pandas
+numpy
+tqdm
+transformers
+accelerate
