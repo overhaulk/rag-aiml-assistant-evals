@@ -1,43 +1,19 @@
-# Evaluation Notes
+# Retrieval Evaluation
 
-## Metrics
+The public v0.1 evaluation ranks paragraphs from six bundled notes. Each of 12 questions has one labeled source and a list of expected context keywords. The checked-in run uses TF-IDF cosine search at top three.
 
-| Metric | Value |
-|---|---:|
-| Number of documents | 6 |
-| Number of chunks | 19 |
-| Retrieval hit rate | 1.0000 |
-| Context keyword score | 0.6667 |
+| Metric | Definition |
+| --- | --- |
+| Hit rate | Fraction of questions with the labeled source in the returned passages. |
+| Mean reciprocal rank | Average inverse rank of the first passage from the labeled source. A miss contributes zero. |
+| Keyword coverage | Fraction of expected keyword terms present in retrieved context, averaged across questions. |
 
-## Retrieval Hit Rate
-
-Retrieval hit rate checks whether the retrieved sources match the expected source hint for each evaluation question.
-
-Example:
-
-```text
-Question: What is experiment tracking?
-Expected source hint: mlops
+```bash
+aiml-retrieval evaluate
+python -m pip install -e ".[dense]"
+aiml-retrieval --retriever dense evaluate
 ```
 
-If the retrieved source includes the expected hint, the retrieval is counted as a hit.
+The dense option downloads the pinned MiniLM model on first use. The checked-in results describe the lexical baseline. Results and their misses are browseable in [the experiment JSON](evaluation/lexical-top3.json).
 
-## Context Keyword Score
-
-Context keyword score checks whether the retrieved chunks contain expected keywords.
-
-Example:
-
-```text
-Question: What is experiment tracking?
-Expected keywords: metrics, parameters, artifacts
-```
-
-This metric does not require a paid LLM API. It evaluates whether retrieval brings useful context into the prompt window.
-
-## Next Evaluation Upgrades
-
-- Expand from starter questions to 30-50 questions.
-- Add answer generation once API credits are available.
-- Add LLM-as-judge evaluation.
-- Track retrieval quality as the knowledge base grows.
+The earlier Colab evaluation reported 1.0 retrieval hit rate and 0.6667 context keyword score on three questions at top five, with a different corpus that was loaded from Google Drive. Those figures are historical. The public benchmark uses a redesigned corpus and question set, so the two runs cannot measure a quality change. Neither benchmark measures accuracy of generated answers.

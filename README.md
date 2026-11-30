@@ -1,92 +1,49 @@
-# RAG AIML Assistant With Evals
+# AI/ML Retrieval Assistant with Evals
 
-Retrieval-augmented generation project that builds an AI/ML knowledge assistant over personal project notes, learning notes, and roadmap documents.
+A source-linked retrieval service for six short public AI/ML notes. It ranks passages and returns the source and paragraph number so a reviewer can inspect where each result came from. The project evaluates retrieval separately from answer generation.
 
-## Overview
+[Interactive evaluation](https://overhaulk.github.io/rag-aiml-assistant-evals/) · [CI](https://github.com/overhaulk/rag-aiml-assistant-evals/actions) · [Releases](https://github.com/overhaulk/rag-aiml-assistant-evals/releases) · [Evaluation notes](EVALUATION.md)
 
-This project builds a RAG-style assistant over AI/ML documents. The current free version focuses on the core retrieval system: document loading, chunking, embeddings, FAISS vector search, source retrieval, and evaluation without requiring a paid LLM API.
+## Run it
 
-The project is designed to be upgraded later with OpenAI, Gemini, or another LLM for answer generation.
+Python 3.11 or later. Run the commands from the checkout root:
 
-## Notebook
+```bash
+python -m pip install -e ".[api,test]"
+aiml-retrieval --top-k 3 query "What does MLflow experiment tracking record?"
+aiml-retrieval evaluate
+python -m unittest discover -s tests -v
+uvicorn aiml_retrieval.api:create_app --factory
+```
 
-- [RAG AIML Assistant Colab notebook](notebooks/rag_aiml_assistant_evals_colab.ipynb)
+Use [OpenAPI docs](http://127.0.0.1:8000/docs) or call `POST /retrieve` with `{"query":"FAISS cosine similarity","top_k":3}`. The API returns passages, similarity scores, and source references.
 
-## Knowledge Base
+### Docker
 
-The starter knowledge base includes six Markdown documents:
+```bash
+docker build -t aiml-retrieval .
+docker run --rm -p 127.0.0.1:8000:8000 aiml-retrieval
+```
 
-- `deepfake_detector_notes.md`
-- `road_damage_project_readme.md`
-- `mlops_errors_and_fixes.md`
-- `pytorch_learning_notes.md`
-- `aiml_roadmap.md`
-- `resume_project_notes.md`
+GitHub Actions runs tests, reproduces the checked-in evaluation, and smoke-tests the container. GitHub Pages serves the recorded evaluation explorer.
 
-These files are included in [knowledge_base](knowledge_base).
+## Evaluation
 
-## Methods
+The [public corpus](knowledge_base/) has six documents and 12 passages. The [benchmark](evaluation/questions.json) contains 12 manually labeled questions, including paraphrases. The default API uses a TF-IDF cosine baseline that runs offline without model weights. The optional MiniLM/FAISS backend preserves the dense retrieval approach from the original notebook.
 
-- Markdown/PDF/text document ingestion
-- Text cleaning and chunking
-- Sentence-transformer embeddings
-- FAISS vector search
-- Source-based retrieval
-- Retrieval hit-rate evaluation
-- Context keyword scoring
-- Saved index and metadata artifacts
+| Lexical baseline | Value |
+| --- | ---: |
+| Hit rate@3 | 10 / 12 (0.8333) |
+| Mean reciprocal rank@3 | 0.7917 |
+| Mean context keyword coverage | 0.7500 |
 
-## Results
+See [recorded per-question output](evaluation/lexical-top3.json), including misses, and [evaluation notes](EVALUATION.md). The evaluation is small, uses manually written labels, and measures passage retrieval. The project currently has no answer-generation stage.
 
-Initial retrieval evaluation:
+## Project structure
 
-| Metric | Value |
-|---|---:|
-| Number of documents | 6 |
-| Number of chunks | 19 |
-| Retrieval hit rate | 1.0000 |
-| Context keyword score | 0.6667 |
+- [`src/aiml_retrieval`](src/aiml_retrieval/) contains the index, benchmark CLI, and FastAPI service.
+- [`tests`](tests/) checks ranking, abstention, and API validation.
+- [`knowledge_base`](knowledge_base/) and [`evaluation`](evaluation/) contain the public benchmark inputs and recorded output.
+- [Original Colab notebook](rag_aiml_assistant_evals_colab.ipynb) preserves the earlier experiment.
 
-## Why This Project Matters
-
-Many chatbots only send prompts to an LLM. This project shows the engineering behind retrieval-augmented systems: preparing documents, indexing knowledge, retrieving relevant context, and measuring retrieval quality.
-
-## Current Scope
-
-The current version is API-free and focuses on retrieval. This avoids paid API dependency while still demonstrating the core RAG pipeline.
-
-## Future LLM Upgrade
-
-When API credits are available, add:
-
-- Grounded answer generation
-- Structured JSON outputs
-- Citation-based responses
-- LLM-as-judge evaluation
-- Reranking
-- Gradio or Streamlit UI
-
-## Limitations
-
-- Starter knowledge base is small.
-- The current version evaluates retrieved context, not generated answers.
-- No paid LLM API is used in the free version.
-- Retrieval quality should be retested as the dataset grows.
-
-## Tech Stack
-
-- Python
-- sentence-transformers
-- FAISS
-- pandas
-- NumPy
-- pypdf
-- Google Colab
-
-## Resume Bullet
-
-Built a RAG-based AI/ML knowledge assistant over personal project documentation using sentence-transformer embeddings, FAISS vector search, document chunking, source retrieval, retrieval hit-rate evaluation, and context keyword scoring.
-
-## License
-
-Code and original notes are released under the MIT License.
+Next evaluation priorities are a larger question set, retrieval comparison on the same labels, and a separate grounded-answer benchmark. The code and public notes use the [MIT license](LICENSE). The optional MiniLM weights have their own [model license](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
