@@ -1,0 +1,25 @@
+name: Tests and container
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install '.[test]'
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce recorded evaluation
+        run: |
+          aiml-retrieval evaluate > /tmp/evaluation.json
+          diff -u evaluation/lexical-top3.json /tmp/evaluation.json
+      - name: Smoke-test the Docker API
+        run: |
+          docker build -t aiml-retrieval .
+          docker run -d --name retrieval -p 127.0.0.1:8000:8000 aiml-retrieval
+          curl --fail --retry 15 --retry-connrefused http://127.0.0.1:8000/health
+          curl --fail http://127.0.0.1:8000/retrieve -H 'Content-Type: application/json' -d '{"query":"FAISS cosine similarity","top_k":1}' | python -c 'import json,sys; assert json.load(sys.stdin)["results"][0]["chunk"]["source"] == "retrieval.md"'

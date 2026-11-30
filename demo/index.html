@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIML Retrieval Evaluation</title><style>
+:root{color-scheme:dark;background:#111921;color:#eef3f9;font:16px/1.55 'Segoe UI',sans-serif}body{max-width:65rem;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem)}a{color:#abdbff}header{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #394958;padding-bottom:.9rem}h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;margin:1.7rem 0 .7rem;letter-spacing:-.045em}p{color:#bfd0df;max-width:66ch}section{border:1px solid #394958;background:#192631;padding:1.1rem 1.4rem;border-radius:.6rem;margin:1.25rem 0}h2{margin:0 0 .5rem}label{display:block;margin:.7rem 0 .35rem}select{max-width:100%;font:inherit;padding:.4rem;background:#243746;color:#fff;border:1px solid #577487;border-radius:.3rem}li{margin:.5rem 0}table{border-collapse:collapse;width:100%}td,th{padding:.55rem 0;border-bottom:1px solid #394958;text-align:left}output{color:#bde5ff}small{color:#bfd0df}
+</style>
+<header><strong>AI/ML Retrieval</strong><a href="https://github.com/overhaulk/rag-aiml-assistant-evals">Source on GitHub</a></header>
+<main><h1>Inspect what the retriever found.</h1><p>Replay the public lexical evaluation. Select a question to see its expected source, returned passages, and any miss.</p>
+<section><h2>Benchmark summary</h2><output id="summary">Loading…</output></section>
+<section><h2>Question results</h2><label for="questions">Evaluation question</label><select id="questions"></select><p id="status"></p><ol id="hits"></ol></section>
+<a href="results.json">Download results JSON</a></main>
+<script>
+const get = (id) => document.getElementById(id);
+fetch('results.json').then((r)=>{if(!r.ok)throw Error(r.status);return r.json()}).then((data)=>{
+  get('summary').textContent = data.questions + ' questions · Hit rate@' + data.top_k + ' ' + data.hit_rate.toFixed(3) + ' · MRR ' + data.mrr.toFixed(3) + ' · Keyword coverage ' + data.keyword_coverage.toFixed(3);
+  const select = get('questions');
+  data.rows.forEach((row, i)=>select.add(new Option(row.question, String(i))));
+  const render = ()=>{
+    const row=data.rows[Number(select.value)];
+    get('status').textContent=(row.hit ? 'Source found' : 'Source missed') + ' · Expected: ' + row.expected_source;
+    get('hits').replaceChildren(...row.hits.map(({chunk,score})=>{
+      const item=document.createElement('li'), title=document.createElement('strong'), passage=document.createElement('p');
+      title.textContent=chunk.source + ' · Paragraph ' + chunk.paragraph + ' · Score ' + score.toFixed(3);
+      passage.textContent=chunk.text;
+      item.append(title,passage);return item;
+    }));
+  };
+  select.addEventListener('change',render);render();
+}).catch(()=>{get('summary').textContent='The recorded evaluation could not be loaded.'});
+</script></html>
