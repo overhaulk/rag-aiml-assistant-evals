@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-aiml-assistant-evals"
+version = "0.1.0"
+description = "Reproducible retrieval evaluation for a small AI/ML knowledge base"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+
+[project.optional-dependencies]
+api = ["fastapi==0.116.1", "uvicorn==0.35.0"]
+test = ["fastapi==0.116.1", "httpx==0.28.1"]
+dense = ["sentence-transformers==5.1.0", "faiss-cpu==1.12.0"]
+
+[project.scripts]
+aiml-retrieval = "aiml_retrieval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -9,3 +9,6 @@ artifacts/
 *.env
 *.zip
 *.tar.gz
+
+.venv/
+*.egg-info/

@@ -1,0 +1,421 @@
+{
+  "retriever": "lexical",
+  "sources": 6,
+  "chunks": 12,
+  "questions": 12,
+  "top_k": 3,
+  "hit_rate": 0.833333,
+  "mrr": 0.791667,
+  "keyword_coverage": 0.75,
+  "rows": [
+    {
+      "question": "What is a PyTorch tensor?",
+      "expected_source": "pytorch_basics.md",
+      "sources": [
+        "pytorch_basics.md",
+        "deployment.md",
+        "retrieval.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "pytorch_basics.md",
+            "paragraph": 2,
+            "text": "A PyTorch tensor is a multidimensional array that stores numerical data. Its shape describes the length of every axis. Tensors can live on a CPU or GPU."
+          },
+          "score": 0.41884079
+        },
+        {
+          "chunk": {
+            "source": "deployment.md",
+            "paragraph": 2,
+            "text": "FastAPI can expose a model through an HTTP endpoint. A health endpoint indicates that the process responds. A readiness endpoint checks whether the model is available to serve predictions."
+          },
+          "score": 0.15060163
+        },
+        {
+          "chunk": {
+            "source": "retrieval.md",
+            "paragraph": 3,
+            "text": "Source identifiers and paragraph numbers let a reader trace a retrieved excerpt back to its document. A high retrieval score measures useful context and does not establish the factual accuracy of a generated answer."
+          },
+          "score": 0.0979796
+        }
+      ]
+    },
+    {
+      "question": "How can I reduce overfitting?",
+      "expected_source": "model_evaluation.md",
+      "sources": [
+        "model_evaluation.md",
+        "experiment_tracking.md",
+        "object_detection.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "model_evaluation.md",
+            "paragraph": 2,
+            "text": "Overfitting happens when a model fits training examples but fails to generalize. Compare training and validation performance. Regularization, early stopping, and data augmentation can help."
+          },
+          "score": 0.2511548
+        },
+        {
+          "chunk": {
+            "source": "experiment_tracking.md",
+            "paragraph": 2,
+            "text": "Experiment tracking records parameters, metrics, and artifacts for each training run. MLflow can associate a configuration, evaluation plots, model checkpoint, and source version with a run identifier."
+          },
+          "score": 0.05847697
+        },
+        {
+          "chunk": {
+            "source": "object_detection.md",
+            "paragraph": 2,
+            "text": "YOLO detects objects with bounding boxes, class labels, and confidence scores. Intersection over union measures box overlap. Non-maximum suppression can remove duplicate boxes."
+          },
+          "score": 0.05847027
+        }
+      ]
+    },
+    {
+      "question": "What does MLflow experiment tracking record?",
+      "expected_source": "experiment_tracking.md",
+      "sources": [
+        "experiment_tracking.md",
+        "retrieval.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "experiment_tracking.md",
+            "paragraph": 2,
+            "text": "Experiment tracking records parameters, metrics, and artifacts for each training run. MLflow can associate a configuration, evaluation plots, model checkpoint, and source version with a run identifier."
+          },
+          "score": 0.31681188
+        },
+        {
+          "chunk": {
+            "source": "retrieval.md",
+            "paragraph": 3,
+            "text": "Source identifiers and paragraph numbers let a reader trace a retrieved excerpt back to its document. A high retrieval score measures useful context and does not establish the factual accuracy of a generated answer."
+          },
+          "score": 0.09296603
+        }
+      ]
+    },
+    {
+      "question": "How does FAISS compare embeddings?",
+      "expected_source": "retrieval.md",
+      "sources": [
+        "model_evaluation.md",
+        "retrieval.md",
+        "retrieval.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "model_evaluation.md",
+            "paragraph": 2,
+            "text": "Overfitting happens when a model fits training examples but fails to generalize. Compare training and validation performance. Regularization, early stopping, and data augmentation can help."
+          },
+          "score": 0.12631353
+        },
+        {
+          "chunk": {
+            "source": "retrieval.md",
+            "paragraph": 3,
+            "text": "Source identifiers and paragraph numbers let a reader trace a retrieved excerpt back to its document. A high retrieval score measures useful context and does not establish the factual accuracy of a generated answer."
+          },
+          "score": 0.10734792
+        },
+        {
+          "chunk": {
+            "source": "retrieval.md",
+            "paragraph": 2,
+            "text": "A retrieval system chunks documents, embeds the chunks, and searches for context relevant to a question. FAISS supports similarity search over vectors. Unit-normalized vectors can be compared with an inner product for cosine similarity."
+          },
+          "score": 0.09627118
+        }
+      ]
+    },
+    {
+      "question": "What does mAP50 mean?",
+      "expected_source": "object_detection.md",
+      "sources": [
+        "object_detection.md",
+        "retrieval.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "object_detection.md",
+            "paragraph": 3,
+            "text": "mAP50 measures average precision at an intersection-over-union threshold of 0.50. mAP50-95 averages across stricter overlap thresholds and better reflects localization performance."
+          },
+          "score": 0.29564864
+        },
+        {
+          "chunk": {
+            "source": "retrieval.md",
+            "paragraph": 3,
+            "text": "Source identifiers and paragraph numbers let a reader trace a retrieved excerpt back to its document. A high retrieval score measures useful context and does not establish the factual accuracy of a generated answer."
+          },
+          "score": 0.13147382
+        }
+      ]
+    },
+    {
+      "question": "How are health and readiness endpoints different?",
+      "expected_source": "deployment.md",
+      "sources": [
+        "deployment.md",
+        "deployment.md",
+        "model_evaluation.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "deployment.md",
+            "paragraph": 2,
+            "text": "FastAPI can expose a model through an HTTP endpoint. A health endpoint indicates that the process responds. A readiness endpoint checks whether the model is available to serve predictions."
+          },
+          "score": 0.24854096
+        },
+        {
+          "chunk": {
+            "source": "deployment.md",
+            "paragraph": 3,
+            "text": "Docker images package the runtime, dependencies, and application. Reproducible deployments pin dependencies, validate input, and keep credentials outside the image."
+          },
+          "score": 0.05122014
+        },
+        {
+          "chunk": {
+            "source": "model_evaluation.md",
+            "paragraph": 2,
+            "text": "Overfitting happens when a model fits training examples but fails to generalize. Compare training and validation performance. Regularization, early stopping, and data augmentation can help."
+          },
+          "score": 0.04910997
+        }
+      ]
+    },
+    {
+      "question": "Why should test data be separate from model selection?",
+      "expected_source": "model_evaluation.md",
+      "sources": [
+        "model_evaluation.md",
+        "model_evaluation.md",
+        "retrieval.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "model_evaluation.md",
+            "paragraph": 3,
+            "text": "A test split estimates performance on unseen data. Keep test data separate from model selection, and report precision, recall, or other metrics appropriate to the task."
+          },
+          "score": 0.56117072
+        },
+        {
+          "chunk": {
+            "source": "model_evaluation.md",
+            "paragraph": 2,
+            "text": "Overfitting happens when a model fits training examples but fails to generalize. Compare training and validation performance. Regularization, early stopping, and data augmentation can help."
+          },
+          "score": 0.0805117
+        },
+        {
+          "chunk": {
+            "source": "retrieval.md",
+            "paragraph": 2,
+            "text": "A retrieval system chunks documents, embeds the chunks, and searches for context relevant to a question. FAISS supports similarity search over vectors. Unit-normalized vectors can be compared with an inner product for cosine similarity."
+          },
+          "score": 0.0686871
+        }
+      ]
+    },
+    {
+      "question": "How do I trace an excerpt to its origin?",
+      "expected_source": "retrieval.md",
+      "sources": [
+        "retrieval.md",
+        "pytorch_basics.md",
+        "pytorch_basics.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "retrieval.md",
+            "paragraph": 3,
+            "text": "Source identifiers and paragraph numbers let a reader trace a retrieved excerpt back to its document. A high retrieval score measures useful context and does not establish the factual accuracy of a generated answer."
+          },
+          "score": 0.30000445
+        },
+        {
+          "chunk": {
+            "source": "pytorch_basics.md",
+            "paragraph": 3,
+            "text": "Automatic differentiation records operations used to calculate a loss. Calling backward computes gradients, and an optimizer updates model parameters using those gradients."
+          },
+          "score": 0.08797722
+        },
+        {
+          "chunk": {
+            "source": "pytorch_basics.md",
+            "paragraph": 2,
+            "text": "A PyTorch tensor is a multidimensional array that stores numerical data. Its shape describes the length of every axis. Tensors can live on a CPU or GPU."
+          },
+          "score": 0.08354998
+        }
+      ]
+    },
+    {
+      "question": "What information makes a training run reproducible?",
+      "expected_source": "experiment_tracking.md",
+      "sources": [
+        "experiment_tracking.md",
+        "model_evaluation.md",
+        "deployment.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 0.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "experiment_tracking.md",
+            "paragraph": 2,
+            "text": "Experiment tracking records parameters, metrics, and artifacts for each training run. MLflow can associate a configuration, evaluation plots, model checkpoint, and source version with a run identifier."
+          },
+          "score": 0.39146943
+        },
+        {
+          "chunk": {
+            "source": "model_evaluation.md",
+            "paragraph": 2,
+            "text": "Overfitting happens when a model fits training examples but fails to generalize. Compare training and validation performance. Regularization, early stopping, and data augmentation can help."
+          },
+          "score": 0.21626554
+        },
+        {
+          "chunk": {
+            "source": "deployment.md",
+            "paragraph": 3,
+            "text": "Docker images package the runtime, dependencies, and application. Reproducible deployments pin dependencies, validate input, and keep credentials outside the image."
+          },
+          "score": 0.13253012
+        }
+      ]
+    },
+    {
+      "question": "What tells me whether the service can accept inference calls?",
+      "expected_source": "deployment.md",
+      "sources": [
+        "deployment.md",
+        "pytorch_basics.md",
+        "deployment.md"
+      ],
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "keyword_coverage": 1.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "deployment.md",
+            "paragraph": 2,
+            "text": "FastAPI can expose a model through an HTTP endpoint. A health endpoint indicates that the process responds. A readiness endpoint checks whether the model is available to serve predictions."
+          },
+          "score": 0.26909906
+        },
+        {
+          "chunk": {
+            "source": "pytorch_basics.md",
+            "paragraph": 2,
+            "text": "A PyTorch tensor is a multidimensional array that stores numerical data. Its shape describes the length of every axis. Tensors can live on a CPU or GPU."
+          },
+          "score": 0.09809111
+        },
+        {
+          "chunk": {
+            "source": "deployment.md",
+            "paragraph": 3,
+            "text": "Docker images package the runtime, dependencies, and application. Reproducible deployments pin dependencies, validate input, and keep credentials outside the image."
+          },
+          "score": 0.09697988
+        }
+      ]
+    },
+    {
+      "question": "What technique removes redundant detections?",
+      "expected_source": "object_detection.md",
+      "sources": [],
+      "hit": false,
+      "reciprocal_rank": 0,
+      "keyword_coverage": 0.0,
+      "hits": []
+    },
+    {
+      "question": "How does the optimization routine know which way to change the weights?",
+      "expected_source": "pytorch_basics.md",
+      "sources": [
+        "retrieval.md",
+        "experiment_tracking.md",
+        "deployment.md"
+      ],
+      "hit": false,
+      "reciprocal_rank": 0,
+      "keyword_coverage": 0.0,
+      "hits": [
+        {
+          "chunk": {
+            "source": "retrieval.md",
+            "paragraph": 3,
+            "text": "Source identifiers and paragraph numbers let a reader trace a retrieved excerpt back to its document. A high retrieval score measures useful context and does not establish the factual accuracy of a generated answer."
+          },
+          "score": 0.21921606
+        },
+        {
+          "chunk": {
+            "source": "experiment_tracking.md",
+            "paragraph": 3,
+            "text": "Log the dataset split, random seed, dependency versions, and evaluation script. Store large model artifacts outside Git and retain enough metadata to find the exact version later."
+          },
+          "score": 0.18653055
+        },
+        {
+          "chunk": {
+            "source": "deployment.md",
+            "paragraph": 2,
+            "text": "FastAPI can expose a model through an HTTP endpoint. A health endpoint indicates that the process responds. A readiness endpoint checks whether the model is available to serve predictions."
+          },
+          "score": 0.15999754
+        }
+      ]
+    }
+  ]
+}

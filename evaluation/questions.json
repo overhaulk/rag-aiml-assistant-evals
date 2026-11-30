@@ -1,0 +1,107 @@
+[
+  {
+    "question": "What is a PyTorch tensor?",
+    "source": "pytorch_basics.md",
+    "keywords": [
+      "array",
+      "shape",
+      "data"
+    ]
+  },
+  {
+    "question": "How can I reduce overfitting?",
+    "source": "model_evaluation.md",
+    "keywords": [
+      "regularization",
+      "early stopping",
+      "validation"
+    ]
+  },
+  {
+    "question": "What does MLflow experiment tracking record?",
+    "source": "experiment_tracking.md",
+    "keywords": [
+      "parameters",
+      "metrics",
+      "artifacts"
+    ]
+  },
+  {
+    "question": "How does FAISS compare embeddings?",
+    "source": "retrieval.md",
+    "keywords": [
+      "vectors",
+      "similarity",
+      "cosine"
+    ]
+  },
+  {
+    "question": "What does mAP50 mean?",
+    "source": "object_detection.md",
+    "keywords": [
+      "precision",
+      "threshold",
+      "overlap"
+    ]
+  },
+  {
+    "question": "How are health and readiness endpoints different?",
+    "source": "deployment.md",
+    "keywords": [
+      "process",
+      "model",
+      "available"
+    ]
+  },
+  {
+    "question": "Why should test data be separate from model selection?",
+    "source": "model_evaluation.md",
+    "keywords": [
+      "unseen",
+      "test"
+    ]
+  },
+  {
+    "question": "How do I trace an excerpt to its origin?",
+    "source": "retrieval.md",
+    "keywords": [
+      "identifiers",
+      "paragraph"
+    ]
+  },
+  {
+    "question": "What information makes a training run reproducible?",
+    "source": "experiment_tracking.md",
+    "keywords": [
+      "seed",
+      "versions",
+      "dataset"
+    ]
+  },
+  {
+    "question": "What tells me whether the service can accept inference calls?",
+    "source": "deployment.md",
+    "keywords": [
+      "readiness",
+      "available",
+      "endpoint"
+    ]
+  },
+  {
+    "question": "What technique removes redundant detections?",
+    "source": "object_detection.md",
+    "keywords": [
+      "suppression",
+      "boxes"
+    ]
+  },
+  {
+    "question": "How does the optimization routine know which way to change the weights?",
+    "source": "pytorch_basics.md",
+    "keywords": [
+      "gradients",
+      "optimizer",
+      "backward"
+    ]
+  }
+]
