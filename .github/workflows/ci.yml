@@ -21,5 +21,8 @@ jobs:
         run: |
           docker build -t aiml-retrieval .
           docker run -d --name retrieval -p 127.0.0.1:8000:8000 aiml-retrieval
-          curl --fail --retry 15 --retry-connrefused http://127.0.0.1:8000/health
+          curl --fail --retry 15 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
           curl --fail http://127.0.0.1:8000/retrieve -H 'Content-Type: application/json' -d '{"query":"FAISS cosine similarity","top_k":1}' | python -c 'import json,sys; assert json.load(sys.stdin)["results"][0]["chunk"]["source"] == "retrieval.md"'
+      - name: Show container logs
+        if: failure()
+        run: docker logs retrieval || true
