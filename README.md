@@ -1,4 +1,4 @@
-# AI/ML Retrieval Assistant with Evals
+# Source-linked retrieval for AI/ML notes
 
 A source-linked retrieval service for six short public AI/ML notes. It ranks passages and returns the source and paragraph number so a reviewer can inspect where each result came from. The project evaluates retrieval separately from answer generation.
 
@@ -47,3 +47,5 @@ See [recorded per-question output](evaluation/lexical-top3.json), including miss
 - [Original Colab notebook](rag_aiml_assistant_evals_colab.ipynb) preserves the earlier experiment.
 
 Next evaluation priorities are a larger question set, retrieval comparison on the same labels, and a separate grounded-answer benchmark. The code and public notes use the [MIT license](LICENSE). The optional MiniLM weights have their own [model license](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
+
+Codex assisted with packaging, API implementation, regression tests and documentation. The benchmark scores passage retrieval. It does not evaluate generated answers.
